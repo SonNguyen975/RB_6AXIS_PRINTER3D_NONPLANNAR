@@ -1,0 +1,59 @@
+robot:
+  model: "A0509"
+  # TCP offset (Tool Center Point) tính từ flange CENTER đến đầu nozzle [x, y, z] mét
+  # ⚠️ QUAN TRỌNG: Nếu nozzle offset khỏi trục → J6 sẽ tự quay theo IK!
+  # Hãy ĐO THỰC TẾ từ CAD hoặc đo trực tiếp trên robot:
+  # - Flange center (tâm mặt bích) → Nozzle tip
+  # VD: Nozzle ở trước+phải 30mm, cao 60mm → [0.030, -0.030, 0.060]
+  # Hãy thay đổi theo CAD/độ đo thực của robot bạn:
+  tcp_offset: [0.0, 0.0, 0.124]  # ← ĐỔI ĐÂY theo độ lệch thực tế
+
+  # Giới hạn tích lũy góc J6 (degrees) trước khi trigger unwind
+  j6_angle_limit: 120.0
+
+  # Tốc độ di chuyển mặc định (mm/s)
+  travel_speed: 100.0
+  print_speed_default: 50.0
+
+printing:
+  # Thông số đầu in FDM
+  nozzle_diameter: 0.4       # mm
+  layer_height: 0.2          # mm
+  filament_diameter: 1.75    # mm
+
+  # Góc tilt tối đa của đầu in (degrees)
+  # Trên 45° thường gây vấn đề chất lượng và collision
+  max_tilt_angle: 45.0
+
+  # Số lớp trên cùng sẽ được chuyển sang non-planar
+  # VD: 4 nghĩa là 4 lớp cuối cùng sẽ cong theo surface
+  nonplanar_top_layers: 100000
+
+  # Zone transition: blend từ planar sang non-planar trong N lớp
+  blend_layers: 2
+
+  # Non-planar thật: uốn Z theo độ cao bề mặt STL tại từng XY.
+  # Output sẽ không còn phẳng từng layer, mà Z thay đổi theo mặt cong.
+  nonplanar_z_enabled: true
+
+  # Giới hạn biên độ cong Z quanh layer Cura để tránh robot nhảy quá cao/thấp.
+  max_z_offset: 2.0
+
+  # Giới hạn độ đổi Z giữa 2 waypoint liên tiếp, giúp robot chạy mượt hơn.
+  max_z_step: 0.25
+
+  # Giới hạn đổi RX/RY/RZ giữa 2 waypoint liên tiếp.
+  max_orientation_step: 2.0
+
+  # Bắt đầu ramp non-planar từ độ cao này và tăng dần trong tilt_ramp_height.
+  tilt_start_z: 0.3
+  tilt_ramp_height: 1.0
+
+workspace:
+  # Giới hạn vùng làm việc của robot [min, max] đơn vị mét
+  x_range: [-0.5, 0.5]
+  y_range: [-0.5, 0.5]
+  z_range: [0.0, 0.6]
+
+  # Độ cao bed (home position)
+  bed_height: 0.0

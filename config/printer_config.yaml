@@ -1,0 +1,24 @@
+extruder:
+  # Giao tiếp serial với extruder board (Arduino/Marlin)
+  # TODO: Điền đúng port trên máy bạn (ls /dev/tty*)
+  serial_port: "/dev/ttyUSB0"
+  baud_rate: 115200
+
+  # Số bước motor mỗi mm filament (E-steps)
+  # TODO: Calibrate giá trị này trên extruder thực tế
+  e_steps_per_mm: 93.0
+
+  # Retraction settings
+  retract_distance: 1.0    # mm — kéo filament vào khi travel
+  retract_speed: 25.0      # mm/s
+
+temperatures:
+  # Nhiệt độ mặc định (sẽ bị override bởi G-code Cura)
+  hotend: 200              # °C — ví dụ PLA
+  bed: 60                  # °C
+
+fan:
+  # 0.0 = tắt, 1.0 = 100%
+  default_speed: 1.0
+  # Tắt fan ở lớp đầu tiên để bám bed tốt hơn
+  start_layer: 1
